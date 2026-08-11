@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Mehroosh! 🎂✨💖</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@700&family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Floating Particles Background -->
+  <div id="floating-bg"></div>
+
+  <!-- Audio Element for 'Until I Found You' (Royalty-free stream / user customizable) -->
+  <audio id="bg-audio" loop preload="auto" src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=until-i-found-you-acoustic-112702.mp3"></audio>
+
+  <div class="app-container">
+
+    <!-- STEP 1: Passcode Screen -->
+    <div id="screen-passcode" class="screen active">
+      <div class="scrapbook-card">
+        <div class="washi-tape"></div>
+        <div class="sticker top-right">🎀</div>
+        <div class="sticker bottom-left">💖</div>
+        
+        <h1 class="title">Secret Passcode 🔒</h1>
+        <p class="subtitle">Enter the 4-digit passcode to unlock Mehroosh's special birthday surprise!</p>
+
+        <!-- Digit Display -->
+        <div class="passcode-display">
+          <div class="digit-box" id="digit-0"></div>
+          <div class="digit-box" id="digit-1"></div>
+          <div class="digit-box" id="digit-2"></div>
+          <div class="digit-box" id="digit-3"></div>
+        </div>
+
+        <!-- Numeric Keypad -->
+        <div class="numpad">
+          <button class="num-btn" data-key="1">1</button>
+          <button class="num-btn" data-key="2">2</button>
+          <button class="num-btn" data-key="3">3</button>
+          <button class="num-btn" data-key="4">4</button>
+          <button class="num-btn" data-key="5">5</button>
+          <button class="num-btn" data-key="6">6</button>
+          <button class="num-btn" data-key="7">7</button>
+          <button class="num-btn" data-key="8">8</button>
+          <button class="num-btn" data-key="9">9</button>
+          <button class="num-btn action-btn" id="btn-clear">Clear ❌</button>
+          <button class="num-btn" data-key="0">0</button>
+          <button class="num-btn action-btn" id="btn-submit">Enter 💖</button>
+        </div>
+
+        <div class="passcode-hint">💡 Hint: Our Birthday 🎂💖</div>
+      </div>
+    </div>
+
+    <!-- STEP 2: Confirmation Screen -->
+    <div id="screen-confirm" class="screen">
+      <div class="scrapbook-card">
+        <div class="washi-tape"></div>
+        <div class="sticker top-right">✨</div>
+        <div class="sticker bottom-left">🌸</div>
+
+        <div class="avatar-box">🎁✨</div>
+        <h1 class="title">I made something for Mehroosh!</h1>
+        <p class="subtitle">Do you wanna see it?</p>
+
+        <div class="btn-group">
+          <button class="btn btn-yes" id="btn-yes">YES! 🎉</button>
+          <button class="btn btn-no" id="btn-no">NO 🙈</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: Gift Selection Hub -->
+    <div id="screen-gifts" class="screen">
+      <div class="scrapbook-card hub-card">
+        <div class="washi-tape"></div>
+        <div class="sticker top-right">🎂</div>
+        <div class="sticker bottom-left">💌</div>
+
+        <h1 class="title">CLICK ON ITEMS TO OPEN 🎁</h1>
+        <p class="subtitle">Select any gift box below to reveal a heartfelt birthday surprise!</p>
+
+        <div class="gifts-grid">
+          <!-- Gift 1 -->
+          <div class="gift-card" id="gift-1-btn">
+            <div class="gift-icon-box">📷</div>
+            <div class="gift-title">Memories Scrapbook</div>
+            <span class="gift-tag">Gift #1</span>
+          </div>
+
+          <!-- Gift 2 -->
+          <div class="gift-card" id="gift-2-btn">
+            <div class="gift-icon-box">🎵</div>
+            <div class="gift-title">Music & Vibes</div>
+            <span class="gift-tag">Gift #2</span>
+          </div>
+
+          <!-- Gift 3 -->
+          <div class="gift-card" id="gift-3-btn">
+            <div class="gift-icon-box">💌</div>
+            <div class="gift-title">Heartfelt Letter</div>
+            <span class="gift-tag">Gift #3</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- REACTION MODAL: Wrong Passcode -->
+  <div class="modal-overlay" id="modal-wrong-passcode">
+    <div class="modal-box">
+      <div class="funny-modal-icon">❌😜</div>
+      <h2 class="reaction-title">WRONG PASSCODE! ❌</h2>
+      <p class="subtitle">Oopsie! That's not the secret password~ Give it another try!</p>
+      <button class="btn btn-yes" id="btn-try-again-passcode" style="margin: 0 auto;">TRY AGAIN 🔄</button>
+    </div>
+  </div>
+
+  <!-- REACTION MODAL: How Dare You -->
+  <div class="modal-overlay" id="modal-how-dare-you">
+    <div class="modal-box">
+      <div class="funny-modal-icon">😡💔</div>
+      <h2 class="reaction-title">HOW DARE YOU! 😡</h2>
+      <p class="subtitle">You can't say NO to Mehroosh's birthday surprise! Click TRY AGAIN right now!</p>
+      <button class="btn btn-yes" id="btn-try-again-confirm" style="margin: 0 auto;">TRY AGAIN 💖</button>
+    </div>
+  </div>
+
+  <!-- GIFT 1 MODAL: Scrapbook Memories -->
+  <div class="modal-overlay" id="modal-gift-1">
+    <div class="modal-box large">
+      <button class="close-btn" class="close-modal">&times;</button>
+      <h2 class="title" style="margin-top: 10px;">Scrapbook Memories 📷✨</h2>
+      <p class="subtitle">Special polaroid moments celebrating Mehroosh!</p>
+
+      <div class="scrapbook-gallery">
+        <!-- Polaroid 1 -->
+        <div class="polaroid-frame">
+          <div class="polaroid-img-box">
+            <img id="img-photo-1" src="assets/photo1.jpg" alt="Mehroosh Yellow Outfit">
+          </div>
+          <div class="polaroid-caption">Mehroosh 💛</div>
+        </div>
+
+        <!-- Polaroid 2 -->
+        <div class="polaroid-frame">
+          <div class="polaroid-img-box">
+            <img id="img-photo-2" src="assets/photo2.jpg" alt="Mehroosh Glasses Photo">
+          </div>
+          <div class="polaroid-caption">Mehroosh 👓</div>
+        </div>
+      </div>
+
+      <!-- Photo URL Customizer (Optional for user) -->
+      <div class="photo-upload-bar">
+        <span>💡 Want to change photos? Paste ImgBB link:</span>
+        <input type="text" id="input-photo1" class="photo-input" placeholder="Photo 1 URL">
+        <input type="text" id="input-photo2" class="photo-input" placeholder="Photo 2 URL">
+        <button class="btn btn-yes" id="btn-update-photos" style="padding: 6px 15px; font-size: 0.85rem;">Update Photos 📸</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GIFT 2 MODAL: Music & Video Card -->
+  <div class="modal-overlay" id="modal-gift-2">
+    <div class="modal-box">
+      <button class="close-btn" class="close-modal">&times;</button>
+      <h2 class="title" style="margin-top: 10px;">Music & Romantic Card 🎵✨</h2>
+      
+      <div class="music-card-body">
+        <!-- Turntable & Vinyl -->
+        <div class="turntable">
+          <div class="vinyl-disc" id="vinyl-disc">
+            <div class="vinyl-center">🌸</div>
+          </div>
+        </div>
+
+        <div class="song-title">Until I Found You</div>
+        <div class="song-artist">Stephen Sanchez 💖</div>
+
+        <!-- Audio Visualizer -->
+        <div class="audio-visualizer" id="visualizer">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+
+        <!-- Controls -->
+        <div class="player-controls">
+          <button class="play-pause-btn" id="play-pause-btn">▶</button>
+        </div>
+        <p class="subtitle" style="font-size: 0.85rem; margin-bottom: 0;">glowing hearts & music created with love for Mehroosh ✨</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GIFT 3 MODAL: Heartfelt Letter -->
+  <div class="modal-overlay" id="modal-gift-3">
+    <div class="modal-box large">
+      <button class="close-btn" class="close-modal">&times;</button>
+
+      <div class="letter-paper">
+        <h2 class="letter-title">To My Favorite Person - Mehroosh ❤️</h2>
+        <div class="letter-content">Dear Mehroosh,
+
+Happy Birthday to the most special, wonderful, and beautiful person in my life! Having you around makes every single day brighter, sweeter, and so much happier. From all our deep conversations to the silly moments we share, every memory with you is something I truly treasure.
+
+Thank you for being your amazing self, for always bringing a smile to my face, and for being the sweetest friend anyone could ever ask for. On your special day, I wish you endless happiness, success, laughter, and all the love in the world.
+
+May all your dreams come true this year! Stay blessed, stay happy, and keep shining bright as always. Happy Birthday once again, Mehroosh! 🎂✨💖</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
